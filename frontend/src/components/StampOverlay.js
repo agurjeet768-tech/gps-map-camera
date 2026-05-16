@@ -1,8 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import L from "leaflet";
 
-// Fix default marker icon for leaflet + webpack
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
@@ -34,7 +33,6 @@ export default function StampOverlay({ gps, address, weather, stampSettings }) {
   return (
     <div className={`absolute ${posClass} z-30 pointer-events-none`} style={{ maxWidth: "70vw" }}>
       <div className={`${colorClass} rounded-xl border backdrop-blur-md p-3 flex gap-3 shadow-2xl`}>
-        {/* Mini Map */}
         {showMap && gps.lat && (
           <div className="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 border border-white/20 pointer-events-none">
             <MapContainer
@@ -54,7 +52,6 @@ export default function StampOverlay({ gps, address, weather, stampSettings }) {
           </div>
         )}
 
-        {/* Data */}
         <div className="flex flex-col gap-1 text-xs font-mono">
           {showGPS && gps.lat && (
             <div>
