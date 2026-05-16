@@ -1,0 +1,24 @@
+/* GPS Map Camera - Global Styles */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: 'IBM Plex Sans', sans-serif;
+  overflow: hidden;
+  height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe area for notch phones */
+.pt-safe-top { padding-top: env(safe-area-inset-top, 16px); }
+.pb-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 24px); }
+
+/* Leaflet fixes */
+.leaflet-container { z-index: 1; }
+.leaflet-control-attribution { display: none !important; }
+
+/* Smooth transitions */
+button { transition: transform 0.1s ease, opacity 0.15s ease; }
+button:active { transform: scale(0.92); }
