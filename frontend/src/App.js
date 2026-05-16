@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Camera, FlipHorizontal, Images, Settings, Download, RotateCcw, Loader } from "lucide-react";
+import React, { useState, useRef, useCallback } from "react";
+import { FlipHorizontal, Images, Settings, Download, RotateCcw, Loader } from "lucide-react";
 import { useGPS } from "./hooks/useGPS";
 import { useCamera } from "./hooks/useCamera";
 import StampOverlay from "./components/StampOverlay";
@@ -35,9 +35,9 @@ export default function App() {
   const [shutter, setShutter] = useState(false);
   const stampRef = useRef(null);
 
-  useEffect(() => { startCamera(); }, []); // eslint-disable-line
+  React.useEffect(() => { startCamera(); }, []); // eslint-disable-line
 
-  useEffect(() => {
+  React.useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(photos.slice(-50))); }
     catch (e) { console.warn("Storage full"); }
   }, [photos]);
@@ -92,10 +92,8 @@ export default function App() {
 
   return (
     <div className="fixed inset-0 bg-black overflow-hidden" style={{ fontFamily: "IBM Plex Sans, sans-serif" }}>
-      {/* Shutter flash */}
       {shutter && <div className="absolute inset-0 bg-white z-50 opacity-80 pointer-events-none" />}
 
-      {/* Camera Video */}
       <video
         ref={videoRef}
         autoPlay
@@ -104,7 +102,6 @@ export default function App() {
         className="absolute inset-0 w-full h-full object-cover"
       />
 
-      {/* Error / Loading state */}
       {!isReady && !error && (
         <div className="absolute inset-0 flex flex-col items-center justify-center z-20 bg-black">
           <Loader size={40} className="animate-spin text-yellow-400 mb-4" />
@@ -125,7 +122,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Bar */}
       <div className="absolute top-0 w-full px-4 pt-safe-top pt-4 flex justify-between items-center z-30 bg-gradient-to-b from-black/70 to-transparent">
         <div className="flex flex-col">
           <span className="text-xs font-mono opacity-50 uppercase tracking-widest">GPS Camera</span>
@@ -147,7 +143,6 @@ export default function App() {
         </button>
       </div>
 
-      {/* Stamp Overlay */}
       <StampOverlay
         ref={stampRef}
         gps={gps}
@@ -156,9 +151,7 @@ export default function App() {
         stampSettings={stampSettings}
       />
 
-      {/* Bottom Controls */}
       <div className="absolute bottom-0 w-full px-6 pb-10 pb-safe-bottom flex justify-between items-center z-30 bg-gradient-to-t from-black/80 via-black/40 to-transparent pt-16">
-        {/* Gallery thumbnail */}
         <button
           onClick={() => setShowGallery(true)}
           className="w-14 h-14 rounded-xl overflow-hidden bg-zinc-800 border border-zinc-700 active:scale-90 transition-transform"
@@ -170,7 +163,6 @@ export default function App() {
           )}
         </button>
 
-        {/* Capture Button */}
         <button
           onClick={handleCapture}
           disabled={!isReady}
@@ -179,7 +171,6 @@ export default function App() {
           <div className="w-14 h-14 rounded-full bg-white" />
         </button>
 
-        {/* Flip Camera */}
         <button
           onClick={flipCamera}
           className="w-14 h-14 rounded-full bg-black/40 backdrop-blur flex items-center justify-center active:scale-90 transition-transform"
@@ -188,7 +179,6 @@ export default function App() {
         </button>
       </div>
 
-      {/* Settings Panel */}
       {showSettings && (
         <>
           <div className="fixed inset-0 z-40 bg-black/40" onClick={() => setShowSettings(false)} />
